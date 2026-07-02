@@ -1,0 +1,141 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer base {
+    html {
+        background: #fff8fa;
+    }
+
+    ::selection {
+        background: #f3c7d6;
+        color: #21181b;
+    }
+}
+
+@layer components {
+    .hero-title span {
+        display: block;
+        transform-origin: left center;
+    }
+
+    .butterfly-float::before,
+    .butterfly-float::after {
+        position: absolute;
+        top: 50%;
+        width: 54%;
+        height: 72%;
+        content: '';
+        border: 1px solid rgba(181, 107, 130, 0.32);
+        background:
+            radial-gradient(circle at 42% 34%, rgba(255, 255, 255, 0.74), transparent 34%),
+            linear-gradient(145deg, rgba(244, 196, 212, 0.36), rgba(224, 181, 97, 0.16));
+        filter: blur(0.1px);
+    }
+
+    .butterfly-float::before {
+        right: 50%;
+        border-radius: 76% 28% 68% 34%;
+        transform: translateY(-50%) rotate(-18deg);
+    }
+
+    .butterfly-float::after {
+        left: 50%;
+        border-radius: 28% 76% 34% 68%;
+        transform: translateY(-50%) rotate(18deg);
+    }
+
+    .promo-card::before {
+        position: absolute;
+        inset: 1px;
+        pointer-events: none;
+        content: '';
+        border-radius: 0.5rem;
+        background: linear-gradient(120deg, rgba(255, 255, 255, 0.7), transparent 28%, rgba(231, 185, 105, 0.18) 62%, transparent);
+        mix-blend-mode: screen;
+    }
+
+    .promo-shine {
+        background: linear-gradient(110deg, transparent 10%, rgba(255, 255, 255, 0.7) 42%, transparent 58%);
+        transform: translateX(-70%);
+    }
+
+    .lens-reflection {
+        transform: translateX(-72%);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    .hero-service-scroll {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .hero-service-scroll::-webkit-scrollbar {
+        display: none;
+    }
+
+    .bg-\[\#241719\] .reveal-title,
+    .bg-\[\#241719\] .reveal-copy {
+        color: #fff8fa;
+    }
+
+    .bg-\[\#241719\] .reveal-copy {
+        color: rgba(255, 248, 250, 0.72);
+    }
+
+    .leaflet-container {
+        font-family: var(--font-sans);
+        background: #fff7fa;
+    }
+
+    .leaflet-popup-content-wrapper {
+        border: 1px solid rgba(240, 200, 214, 0.9);
+        border-radius: 0.75rem;
+        box-shadow: 0 20px 55px rgba(126, 57, 79, 0.16);
+    }
+
+    .leaflet-popup-content {
+        margin: 14px 16px;
+        color: #241719;
+        line-height: 1.6;
+    }
+
+    .leaflet-popup-content a {
+        color: #c21863;
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+    .leaflet-control-zoom {
+        overflow: hidden;
+        border: 1px solid rgba(240, 200, 214, 0.9) !important;
+        border-radius: 999px !important;
+        box-shadow: 0 14px 30px rgba(126, 57, 79, 0.12) !important;
+    }
+
+    .leaflet-control-zoom a {
+        border: 0 !important;
+        color: #8d3759 !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
